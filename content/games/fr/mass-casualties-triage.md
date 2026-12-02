@@ -14,9 +14,12 @@ image: ../../../src/assets/games/mass-casualties-triage.jpg
 imageAlt: 'Des secouristes prenant en charge des victimes sur les lieux d’un accident'
 order: 3
 page:
+  play:
+    label: Accès démo gratuit
+    url: https://wegas.albasim.ch/#/play/pre_tri-jx
   hero:
     lead: Entraînez-vous aux premières minutes d’une situation multi-victimes.
-    contactButton: Demander une démo
+    contactButton: Contactez-nous
   intro:
     heading: Pratiquer le triage jusqu’à en faire un réflexe
     paragraphs:
