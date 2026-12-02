@@ -14,9 +14,12 @@ image: ../../../src/assets/games/mass-casualties-triage.jpg
 imageAlt: 'Emergency responders treating victims at an incident scene'
 order: 3
 page:
+  play:
+    label: Free demo access
+    url: https://wegas.albasim.ch/#/play/pre_tri-jx
   hero:
     lead: Train for the first minutes of a mass casualty incident.
-    contactButton: Contact us for a demo
+    contactButton: Contact us
   intro:
     heading: Practise triage until it becomes a reflex
     paragraphs:
