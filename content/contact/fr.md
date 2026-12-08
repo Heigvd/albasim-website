@@ -8,11 +8,14 @@ form:
   email: E-mail
   subject: Objet
   message: Message
+  characters: caractères
   send: Envoyer le message
   sending: Envoi de votre message…
   sent: Merci, votre message a bien été envoyé. Nous vous répondrons rapidement.
   invalid: Certains champs sont vides ou trop longs. Vérifiez le formulaire et réessayez.
   failed: Votre message n’a pas pu être envoyé. Veuillez réessayer plus tard.
+  limited: Vous avez envoyé plusieurs messages en peu de temps. Veuillez réessayer plus tard.
+  noScript: JavaScript doit être activé pour envoyer ce formulaire.
 sentPage:
   title: Message envoyé | AlbaSim
   heading: Merci

@@ -6,6 +6,9 @@
 //   page.
 // The hidden `website` field is a honeypot: people never see it, spam bots fill it in, and
 // contact.php then drops the message.
+// The hidden `token` field holds a signed token from contact.php, fetched by the script when the
+// page loads. contact.php refuses messages without one, so the form needs JavaScript: without
+// it, a notice says so above the button.
 import Button from '../Button.astro'
 import { useTranslations, type Lang } from '../../i18n/ui'
 
@@ -16,11 +19,14 @@ interface Props {
     email: string
     subject: string
     message: string
+    characters: string
     send: string
     sending: string
     sent: string
     invalid: string
     failed: string
+    limited: string
+    noScript: string
   }
 }
 
@@ -28,6 +34,7 @@ const { lang, labels } = Astro.props
 const t = useTranslations(lang)
 
 // The maximum lengths are checked again by contact.php: keep them in sync.
+const MESSAGE_MAX_LENGTH = 1000
 const fields = [
   {
     id: 'contact-name',
@@ -60,6 +67,7 @@ const fields = [
 
 <form class="form" action="/contact.php" method="post" data-contact-form>
   <input type="hidden" name="lang" value={lang} />
+  <input type="hidden" name="token" value="" data-token />
   {fields.map((field) => (
     <div>
       <label class="label t-value" for={field.id}>
@@ -92,16 +100,25 @@ const fields = [
       id="contact-message"
       name="message"
       rows="7"
-      maxlength="5000"
+      maxlength={MESSAGE_MAX_LENGTH}
       required
+      aria-describedby="contact-message-count"
       class="field t-body"
+      data-message
     ></textarea>
+    <p id="contact-message-count" class="count t-small">
+      <span data-count>0</span>/{MESSAGE_MAX_LENGTH}
+      <span class="sr-only">{` ${labels.characters}`}</span>
+    </p>
   </div>
   <div class="honeypot" aria-hidden="true">
     <label for="contact-website">{t('contact.honeypot')}</label>
     <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" />
   </div>
   <div class="actions">
+    <noscript>
+      <p class="noscript t-small">{labels.noScript}</p>
+    </noscript>
     <Button type="submit">{labels.send}</Button>
     <p
       class="status t-small"
@@ -110,22 +127,82 @@ const fields = [
       data-sent={labels.sent}
       data-invalid={labels.invalid}
       data-failed={labels.failed}
+      data-limited={labels.limited}
     ></p>
   </div>
 </form>
 
 <script>
-  type State = 'sending' | 'sent' | 'invalid' | 'failed'
+  type State = 'sending' | 'sent' | 'invalid' | 'limited' | 'failed'
+  type Result = { ok?: boolean; error?: string } | null
+
+  /** contact.php refuses a token younger than this: keep in sync with MIN_FILL_SECONDS. */
+  const MIN_FILL_MS = 3000
+  /** A token older than this is fetched again before sending (contact.php accepts 24 hours). */
+  const TOKEN_MAX_AGE_MS = 23 * 3600 * 1000
 
   for (const form of document.querySelectorAll<HTMLFormElement>('[data-contact-form]')) {
     const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')
     const status = form.querySelector<HTMLElement>('.status')
-    if (!button || !status) continue
+    const token = form.querySelector<HTMLInputElement>('[data-token]')
+    const message = form.querySelector<HTMLTextAreaElement>('[data-message]')
+    const count = form.querySelector<HTMLElement>('[data-count]')
+    if (!button || !status || !token || !message || !count) continue
+
+    // The character count under the message. `length` counts like `maxlength` does.
+    const updateCount = () => {
+      count.textContent = String(message.value.length)
+      count.parentElement?.toggleAttribute('data-full', message.value.length >= message.maxLength)
+    }
+    message.addEventListener('input', updateCount)
+    // The browser may restore a message typed before a reload or a back navigation.
+    updateCount()
 
     const show = (state: State) => {
       status.dataset.state = state
       status.textContent = status.dataset[state] ?? ''
     }
+
+    /** When the current token arrived, in milliseconds. */
+    let tokenTime = 0
+
+    /** Fetches a new token into the hidden field. Returns false when it fails. */
+    const fetchToken = async (): Promise<boolean> => {
+      token.value = ''
+      try {
+        const response = await fetch(`${form.action}?token`, {
+          headers: { Accept: 'application/json' },
+          cache: 'no-store',
+        })
+        const result: { token?: unknown } | null = await response.json().catch(() => null)
+        if (response.ok && typeof result?.token === 'string') {
+          token.value = result.token
+          tokenTime = Date.now()
+          return true
+        }
+      } catch {
+        // Network error: the caller decides what to do.
+      }
+      return false
+    }
+
+    /** Waits until the token is old enough for contact.php, which refuses instant submissions. */
+    const waitForToken = async () => {
+      const wait = tokenTime + MIN_FILL_MS + 200 - Date.now()
+      if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait))
+    }
+
+    const post = async (): Promise<{ response: Response; result: Result }> => {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      })
+      const result: Result = await response.json().catch(() => null)
+      return { response, result }
+    }
+
+    fetchToken()
 
     // The browser has already checked the required fields and the email when this runs.
     form.addEventListener('submit', async (event) => {
@@ -136,19 +213,31 @@ const fields = [
       show('sending')
 
       try {
-        const response = await fetch(form.action, {
-          method: 'POST',
-          body: new FormData(form),
-          headers: { Accept: 'application/json' },
-        })
-        const result: { ok?: boolean; error?: string } | null = await response
-          .json()
-          .catch(() => null)
+        // No token yet (the first fetch failed) or an old one: fetch a new one.
+        if (!token.value || Date.now() - tokenTime > TOKEN_MAX_AGE_MS) {
+          if (!(await fetchToken())) {
+            show('failed')
+            return
+          }
+        }
+        await waitForToken()
+        let { response, result } = await post()
+        // The token expired or was already used: send once more with a new one.
+        if (result?.error === 'token' && (await fetchToken())) {
+          await waitForToken()
+          ;({ response, result } = await post())
+        }
+
         if (response.ok && result?.ok) {
           form.reset()
+          updateCount()
           show('sent')
+          // A token is used once: get one for a possible next message.
+          fetchToken()
+        } else if (result?.error === 'invalid' || result?.error === 'limited') {
+          show(result.error)
         } else {
-          show(result?.error === 'invalid' ? 'invalid' : 'failed')
+          show('failed')
         }
       } catch {
         show('failed')
@@ -197,6 +286,16 @@ const fields = [
     resize: vertical;
   }
 
+  .count {
+    margin: var(--space-2) 0 0;
+    color: var(--color-text-muted);
+    text-align: right;
+  }
+
+  .count[data-full] {
+    color: var(--color-primary-text);
+  }
+
   /* Out of sight and out of reach for people; bots still find it in the HTML. */
   .honeypot {
     position: absolute;
@@ -222,6 +321,15 @@ const fields = [
     margin: 0;
   }
 
+  .noscript {
+    margin: 0;
+    padding: 12px 16px;
+    border-left: 4px solid var(--color-primary);
+    border-radius: var(--radius-card);
+    background: var(--color-tint);
+    color: var(--color-ink);
+  }
+
   .status:empty {
     display: none;
   }
@@ -232,6 +340,7 @@ const fields = [
 
   .status[data-state='sent'],
   .status[data-state='invalid'],
+  .status[data-state='limited'],
   .status[data-state='failed'] {
     padding: 12px 16px;
     border-left: 4px solid;
@@ -245,6 +354,7 @@ const fields = [
   }
 
   .status[data-state='invalid'],
+  .status[data-state='limited'],
   .status[data-state='failed'] {
     border-color: var(--color-primary);
     background: var(--color-tint);

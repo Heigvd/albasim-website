@@ -80,7 +80,13 @@ The [`server/`](server/) folder keeps a copy of each site's `.htaccess`, to set 
 
 ## Contact form
 
-The [contact form](src/components/contact/ContactForm.astro) posts to [`public/contact.php`](public/contact.php), which emails the message with PHP's `mail()`. A hidden field (a honeypot) catches spam bots. With JavaScript, the result shows under the button; without it, `contact.php` redirects to `/contact/thanks/` or `/contact/error/`.
+The [contact form](src/components/contact/ContactForm.astro) posts to [`public/contact.php`](public/contact.php), which emails the message with PHP's `mail()`. The result shows under the button. The form needs JavaScript; without it, a notice says so above the button.
+
+Against spam, `contact.php`:
+
+- drops messages that fill in a hidden field (a honeypot), which only bots see;
+- only accepts messages with a signed, single-use token, which the form's script fetches from `contact.php?token` when the page loads, and at least 3 seconds old. Bots that post directly or instantly are refused. If a token has expired or was already used, the script fetches a new one and sends again;
+- limits each IP address to 3 submissions per hour and 5 per day, and the whole site to 100 emails per day. The limits are constants at the top of `contact.php`.
 
 `npm run dev` doesn't run PHP: locally, sending always ends with the error message. The real test happens on dev.albasim.ch. The CI checks the PHP syntax.
 
@@ -89,9 +95,33 @@ The email addresses are not in the repository. On each site, `contact.php` reads
 1. In the site's advanced settings (**Paramètres avancés**), on the **PHP | Apache** tab, enable the **mail** function, which is off by default. In the **Sender Email** field (**E-mail de l'expéditeur**) that appears below it, enter the existing mailbox that sends the messages, `noreply@albasim.ch` ([Infomaniak FAQ 2150](https://www.infomaniak.com/en/support/faq/2150/unauthenticated-mail-via-php-mail)).
 2. In the file manager, copy [`server/contact-config.example.php`](server/contact-config.example.php) to `/sites/contact-config-dev.albasim.ch.php` (`/sites/contact-config-albasim.ch.php` for production), next to the site folder, not inside it.
 3. Replace the two addresses in it. The sender must be the same address as the **Sender Email** of step 1. On dev, send to a test address.
-4. Make sure the site's `.htaccess` matches its copy in [`server/`](server/), which lets no other PHP file than `contact.php` run.
+4. Set its `secret` to a random value, different for each site, generated with `openssl rand -hex 32`. Until it is set, the form sends nothing.
+5. Make sure the site's `.htaccess` matches its copy in [`server/`](server/), which lets no other PHP file than `contact.php` run.
 
 If the config file is missing or invalid, `contact.php` sends nothing, answers with an error and logs it in the PHP error log.
+
+`contact.php` also writes a data file next to the config file, `/sites/contact-data-dev.albasim.ch.json` (`contact-data-albasim.ch.json` for production). It creates the file itself. It holds:
+
+- `ips`: the times of each IP address's last submissions (at most 6, from the last 24 hours, for the 1000 most recently seen addresses), hashed with the secret, for the limits;
+- `sent`: the times of the emails sent in the last 24 hours, for the daily limit;
+- `usedTokens`: the tokens already used, until they expire;
+- `stats`: anonymous counters per month, for the 6 most recent months with submissions, of what happened to each submission. Open the file in the Manager's file manager to read them:
+
+  | Counter       | Meaning                                                             |
+  | ------------- | ------------------------------------------------------------------- |
+  | `sent`        | Email sent                                                          |
+  | `honeypot`    | Honeypot filled in: dropped, the sender is told it was sent         |
+  | `forgedToken` | Fake token, or signed with a previous secret                        |
+  | `noToken`     | No token: a bot posting directly, or a visitor without JavaScript   |
+  | `tooFast`     | Sent less than 3 seconds after getting the token: a bot             |
+  | `oldToken`    | Expired or already used token. The form's script then sends again   |
+  | `limited`     | Over the limit of one IP address                                    |
+  | `dailyLimit`  | Over the site's daily limit. Also logged in the PHP error log       |
+  | `invalid`     | Empty, too long or malformed fields                                 |
+  | `otherSite`   | Posted from another website                                         |
+  | `failed`      | Config missing or `mail()` failed. Also logged in the PHP error log |
+
+If the data file can't be written, the form keeps working, without limits or counters, and the problem is logged.
 
 ## Search engines and link previews
 
