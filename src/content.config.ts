@@ -534,6 +534,8 @@ const contact = defineCollection({
       email: z.string(),
       subject: z.string(),
       message: z.string(),
+      /** After the character count under the message ("120/1000"), for screen readers only. */
+      characters: z.string(),
       send: z.string(),
       /** While the message is being sent. */
       sending: z.string(),
@@ -543,6 +545,10 @@ const contact = defineCollection({
       invalid: z.string(),
       /** When the message could not be sent. */
       failed: z.string(),
+      /** When too many messages were sent in a short time. */
+      limited: z.string(),
+      /** Above the button when JavaScript is off: the form can't be sent without it. */
+      noScript: z.string(),
     }),
     /** Pages shown after sending the form when JavaScript is off: `/contact/thanks/` and
      *  `/contact/error/` (`/fr/contact/merci/` and `/fr/contact/erreur/` in French). */
