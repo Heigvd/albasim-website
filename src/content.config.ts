@@ -734,7 +734,12 @@ const games = defineCollection({
                     z.object({
                       heading: z.string(),
                       documents: z.array(
-                        z.object({ label: z.string(), url: z.url(), format: z.string() }),
+                        z.object({
+                          label: z.string(),
+                          /** A full URL, or the path of a file in public/: "/PMG/manuals/…". */
+                          url: z.union([z.url(), z.string().startsWith('/')]),
+                          format: z.string(),
+                        }),
                       ),
                     }),
                   ),
