@@ -113,47 +113,47 @@ page:
           - heading: Manuels
             documents:
               - label: Informations de connexion
-                url: https://www.albasim.ch/wp-content/uploads/00_Informations-connexion.pdf
+                url: /PMG/manuals/00_Informations-connexion.pdf
                 format: PDF
               - label: Avant-projet
-                url: https://www.albasim.ch/wp-content/uploads/AvantProjet_fr.pdf
+                url: /PMG/manuals/AvantProjet_fr.pdf
                 format: PDF
               - label: Planification (réservation manuelle des ressources)
-                url: https://www.albasim.ch/wp-content/uploads/Planification_man_fr.pdf
+                url: /PMG/manuals/Planification_man_fr.pdf
                 format: PDF
               - label: Planification (réservation automatique des ressources)
-                url: https://www.albasim.ch/wp-content/uploads/Planification_aut_fr.pdf
+                url: /PMG/manuals/Planification_aut_fr.pdf
                 format: PDF
               - label: Réalisation (réservation manuelle des ressources)
-                url: https://www.albasim.ch/wp-content/uploads/Realisation_man_fr.pdf
+                url: /PMG/manuals/Realisation_man_fr.pdf
                 format: PDF
               - label: Réalisation (réservation automatique des ressources)
-                url: https://www.albasim.ch/wp-content/uploads/Realisation_aut_fr.pdf
+                url: /PMG/manuals/Realisation_aut_fr.pdf
                 format: PDF
           - heading: Supports pédagogiques
             documents:
               - label: 'Check-list : utiliser le logiciel PM-Game'
-                url: https://www.albasim.ch/wp-content/uploads/CheckList_PM-Game-Logiciel_fr-1.pdf
+                url: /PMG/teaching-materials/CheckList_PM-Game-Logiciel_fr-1.pdf
                 format: PDF
               - label: 'Check-list : animer une formation avec le PM-Game'
-                url: https://www.albasim.ch/wp-content/uploads/Checklist_Animation-cours_fr.docx
+                url: /PMG/teaching-materials/Checklist_Animation-cours_fr.docx
                 format: DOCX
               - label: Exemples de plans de cours
-                url: https://www.albasim.ch/wp-content/uploads/CoursesPlan_fr.pdf
+                url: /PMG/teaching-materials/CoursesPlan_fr.pdf
                 format: PDF
               - label: Support de cours (licence CC0)
-                url: https://www.albasim.ch/wp-content/uploads/GestionProjet-website.pptx
+                url: /PMG/teaching-materials/GestionProjet-website.pptx
                 format: PPTX
           - heading: Scénarios
             documents:
               - label: 'Artos : état de la situation'
-                url: https://www.albasim.ch/wp-content/uploads/Artos_EtatSituation_fr_v3.pdf
+                url: /PMG/scenarios/Artos_EtatSituation_fr_v3.pdf
                 format: PDF
               - label: 'Belleville : état de la situation'
-                url: https://www.albasim.ch/wp-content/uploads/Belleville_EtatSituation_v3-2.pdf
+                url: /PMG/scenarios/Belleville_EtatSituation_v3-2.pdf
                 format: PDF
               - label: 'NPO : état de la situation'
-                url: https://www.albasim.ch/wp-content/uploads/Sandelman_EtatSituation_v3_fr.pdf
+                url: /PMG/scenarios/Sandelman_EtatSituation_v3_fr.pdf
                 format: PDF
       - lang: en
         label: English
@@ -161,44 +161,44 @@ page:
           - heading: Manuals
             documents:
               - label: Account and access
-                url: https://www.albasim.ch/wp-content/uploads/00_Account-and-access.pdf
+                url: /PMG/manuals/00_Account-and-access.pdf
                 format: PDF
               - label: Initiation
-                url: https://www.albasim.ch/wp-content/uploads/AvantProjet_en.pdf
+                url: /PMG/manuals/AvantProjet_en.pdf
                 format: PDF
               - label: Planning (manual reservation of resources)
-                url: https://www.albasim.ch/wp-content/uploads/Planification_man_en.pdf
+                url: /PMG/manuals/Planification_man_en.pdf
                 format: PDF
               - label: Planning (automatic reservation of resources)
-                url: https://www.albasim.ch/wp-content/uploads/Planification_aut_en.pdf
+                url: /PMG/manuals/Planification_aut_en.pdf
                 format: PDF
               - label: Execution (manual reservation of resources)
-                url: https://www.albasim.ch/wp-content/uploads/Realisation_man_en.pdf
+                url: /PMG/manuals/Realisation_man_en.pdf
                 format: PDF
               - label: Execution (automatic reservation of resources)
-                url: https://www.albasim.ch/wp-content/uploads/Realisation_aut_en.pdf
+                url: /PMG/manuals/Realisation_aut_en.pdf
                 format: PDF
           - heading: Teaching materials
             documents:
               - label: 'Checklist: using the PM-Game software'
-                url: https://www.albasim.ch/wp-content/uploads/CheckList_PM-Game-Software_en-1.pdf
+                url: /PMG/teaching-materials/CheckList_PM-Game-Software_en-1.pdf
                 format: PDF
               - label: 'Checklist: lecturing with PM-Game'
-                url: https://www.albasim.ch/wp-content/uploads/Checklist_Lecturing-with-PM-Game-_-en.docx
+                url: /PMG/teaching-materials/Checklist_Lecturing-with-PM-Game-_-en.docx
                 format: DOCX
               - label: Course plan examples
-                url: https://www.albasim.ch/wp-content/uploads/CoursesPlan_en.pdf
+                url: /PMG/teaching-materials/CoursesPlan_en.pdf
                 format: PDF
               - label: Course slides (CC0 licence)
-                url: https://www.albasim.ch/wp-content/uploads/GP-english.pptx
+                url: /PMG/teaching-materials/GP-english.pptx
                 format: PPTX
           - heading: Scenarios
             documents:
               - label: 'Artos: initial status'
-                url: https://www.albasim.ch/wp-content/uploads/Artos_InitialSituation_en_v3.pdf
+                url: /PMG/scenarios/Artos_InitialSituation_en_v3.pdf
                 format: PDF
               - label: 'NPO: initial status'
-                url: https://www.albasim.ch/wp-content/uploads/Sandelman_EtatSituation_v3_en.pdf
+                url: /PMG/scenarios/Sandelman_EtatSituation_v3_en.pdf
                 format: PDF
   users:
     heading: Quelques organisations qui utilisent le PM-Game

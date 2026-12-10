@@ -12,7 +12,7 @@ RewriteRule ^(?:en/)?programming-game/?$ https://albasim.ch/serious-games/progra
 RewriteRule ^(?:en/)?pm-game/?$ https://albasim.ch/serious-games/pm-game/ [R=301,L,QSD]
 RewriteRule ^(?:en/)?mimmsim/?$ https://albasim.ch/serious-games/mimmsim/ [R=301,L,QSD]
 RewriteRule ^(?:en/)?mass-casualties-triage/?$ https://albasim.ch/serious-games/mass-casualties-triage/ [R=301,L,QSD]
-RewriteRule ^(?:en/)?(?:our-serious-games|references-en)(?:/.*)?$ https://albasim.ch/serious-games/ [R=301,L,QSD]
+RewriteRule ^(?:en/)?(?:our-?serious-games|references-en)(?:/.*)?$ https://albasim.ch/serious-games/ [R=301,L,QSD]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^(?:en/)?(?:team|staff)/.+$ https://albasim.ch/team/ [R=301,L,QSD]
 RewriteRule ^en/(?:team|staff|about)/?$ https://albasim.ch/team/ [R=301,L,QSD]
@@ -33,6 +33,25 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^fr/actualites/.+$ https://albasim.ch/fr/actualites/ [R=301,L,QSD]
 RewriteRule ^fr/concept/?$ https://albasim.ch/fr/recherche/ [R=301,L,QSD]
 RewriteRule ^fr/(?:wegas|embed|test|page/\d+)/?$ https://albasim.ch/fr/ [R=301,L,QSD]
+RewriteRule ^fr/home/?$ https://albasim.ch/fr/ [R=301,L,QSD]
+RewriteRule ^de(?:/.*)?$ https://albasim.ch/ [R=301,L,QSD]
+
+# Projects and games that have no page on this site: send them to the list they belong to.
+# The project folders have no index page, so their own address goes to the research page.
+RewriteRule ^projects/?$ https://albasim.ch/research/ [R=301,L,QSD]
+RewriteRule ^fr/projets/?$ https://albasim.ch/fr/recherche/ [R=301,L,QSD]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^projects/.+$ https://albasim.ch/research/ [R=301,L,QSD]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^fr/projets/.+$ https://albasim.ch/fr/recherche/ [R=301,L,QSD]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^serious-games/.+$ https://albasim.ch/serious-games/ [R=301,L,QSD]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^fr/serious-games/.+$ https://albasim.ch/fr/serious-games/ [R=301,L,QSD]
 
 # Redirect to https://albasim.ch (HTTPS, without www).
 RewriteCond %{HTTPS} off [OR]
