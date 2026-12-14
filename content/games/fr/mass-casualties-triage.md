@@ -16,7 +16,7 @@ order: 3
 page:
   play:
     label: Accès démo gratuit
-    url: https://wegas.albasim.ch/#/play/pre_tri-jx
+    url: https://wegas.albasim.ch/#/play/demo-pretri-jx
   hero:
     lead: Entraînez-vous aux premières minutes d’une situation multi-victimes.
     contactButton: Contactez-nous
