@@ -16,7 +16,7 @@ order: 3
 page:
   play:
     label: Free demo access
-    url: https://wegas.albasim.ch/#/play/pre_tri-jx
+    url: https://wegas.albasim.ch/#/play/demo-pretri-jx
   hero:
     lead: Train for the first minutes of a mass casualty incident.
     contactButton: Contact us
