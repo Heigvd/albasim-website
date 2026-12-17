@@ -108,6 +108,27 @@ a:hover {
   border: 0;
 }
 
+/* Link to the main content, out of sight until it gets the keyboard focus. */
+.skip-link {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-4);
+  z-index: 100; /* above the sticky header */
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--color-ink);
+  color: var(--color-white);
+  font-weight: 600;
+}
+
+.skip-link:hover {
+  color: var(--color-white);
+}
+
+.skip-link:not(:focus) {
+  transform: translateY(-200%);
+}
+
 /* Type scale, from the design system (#ds-type) */
 .t-h1-home {
   font-size: clamp(40px, 6vw, 68px);
