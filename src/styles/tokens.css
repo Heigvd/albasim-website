@@ -2,17 +2,18 @@
    Source: the "Design system" board of the AlbaSim design artifact. */
 :root {
   /* Brand */
-  --color-primary: #ff251b; /* HEIG red, for fills, rules and squares */
-  --color-primary-text: #e22118; /* the red darkened to 4.5:1 on white, for red text */
-  --color-primary-soft: #ffbebb;
-  --color-primary-light: #ff9d98; /* gradient stops of the hero squares */
-  --color-primary-mid: #ff665f;
-  /* Red of the colored blocks (key figures, call to action). Slightly darker than the primary
-     red so that white text on it reaches the 4.5:1 contrast of WCAG AA. */
-  --color-accent-block: #e22118;
+  --color-primary: #e1251b; /* HEIG red, for fills, rules, squares, buttons and colored blocks */
+  /* The HEIG red slightly darkened, for red text: it keeps the 4.5:1 contrast of WCAG AA on the
+     light pink and light gray backgrounds too, not only on white. */
+  --color-primary-text: #d8241a;
+  /* Tints: the HEIG red mixed with white (soft 70%, light 55%, mid 30%, tint 94%) or black (dark
+     30%). If the red changes, compute them again, with the pink of --gradient-hero (92% white). */
+  --color-primary-soft: #f6bebb;
+  --color-primary-light: #f29d98; /* gradient stops of the hero squares */
+  --color-primary-mid: #ea665f;
   --color-on-accent-line: rgb(255 255 255 / 35%);
-  --color-tint: #fff2f1; /* light pink: flat backgrounds and row hovers */
-  --color-primary-dark: #b31a13; /* the red mixed with 30% black: overlay of the game heroes */
+  --color-tint: #fdf2f1; /* light pink: flat backgrounds and row hovers */
+  --color-primary-dark: #9e1a13; /* dark red: overlay of the game heroes */
 
   /* Neutrals */
   --color-ink: #1a1c2b;
@@ -20,6 +21,7 @@
   --color-white: #ffffff;
   --color-line: #dcdde3; /* rules and card borders */
   --color-separator: #c9cbd6;
+  --color-field-border: #8a8d9b; /* form fields: 3:1 contrast required by WCAG AA to see them */
   --color-surface-subtle: #f6f6f8;
 
   /* Footer */
@@ -40,7 +42,7 @@
   /* Backgrounds */
   --gradient-hero: radial-gradient(
     ellipse 75% 95% at 90% 0%,
-    #ffeeed 0%,
+    #fdeeed 0%,
     #fefaf5 40%,
     var(--color-white) 78%
   );

@@ -34,6 +34,7 @@ export type RouteKey = keyof typeof routes
 
 export const ui = {
   fr: {
+    'nav.skip': 'Aller au contenu',
     'nav.label': 'Navigation principale',
     'nav.research': 'Recherche',
     'nav.publications': 'Publications',
@@ -96,6 +97,7 @@ export const ui = {
     'contact.honeypot': 'Laissez ce champ vide',
   },
   en: {
+    'nav.skip': 'Skip to content',
     'nav.label': 'Main navigation',
     'nav.research': 'Research',
     'nav.publications': 'Publications',
